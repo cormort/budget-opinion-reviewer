@@ -1999,7 +1999,7 @@
                     DocxExtractor.processText(result.value);
                 } else if (fileName.endsWith('.pdf')) {
                     const arrayBuffer = await file.arrayBuffer();
-                    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
                     
                     let fullText = "";
                     for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
